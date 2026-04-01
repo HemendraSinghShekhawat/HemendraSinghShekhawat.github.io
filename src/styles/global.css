@@ -118,7 +118,7 @@ main {
 main .container {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 2rem;
 }
 
 /* ─── Section ─────────────────────────────────────────────── */
@@ -385,9 +385,8 @@ footer {
 }
 footer .container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
   gap: 8px;
 }
 footer p {
@@ -400,7 +399,7 @@ footer p {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-bottom: 32px;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
 }
 .blog-back {
@@ -427,8 +426,9 @@ footer p {
   color: var(--text-muted);
 }
 .blog-content {
+	padding-top: 1rem;
   font-size: 0.9rem;
-  line-height: 1.85;
+  line-height: 1.75;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -559,26 +559,40 @@ footer p {
 /* ─── Back to top ─────────────────────────────────────────── */
 .back-to-top {
   position: fixed;
-  bottom: 32px;
-  right: 32px;
-  background: var(--surface);
+  bottom: 28px;
+  right: 28px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 0.75rem;
-  padding: 6px 10px;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s, color 0.15s;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, color 0.15s, border-color 0.15s;
   z-index: 50;
 }
 .back-to-top.visible {
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0);
 }
 .back-to-top:hover {
   color: var(--text);
+  border-color: var(--text-muted);
+}
+@media (max-width: 625px) {
+  .back-to-top {
+    bottom: 16px;
+    right: 16px;
+  }
 }
 
 /* ─── Tag links ───────────────────────────────────────────── */
@@ -675,7 +689,6 @@ article {
   .hero h1 { font-size: 1.4rem; }
   .skill-row { grid-template-columns: 90px 1fr; }
   .exp-header { flex-direction: column; gap: 2px; }
-  .back-to-top { bottom: 16px; right: 16px; }
 }
 
 @media (min-width: 1200px) {

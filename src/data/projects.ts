@@ -23,8 +23,23 @@ export interface Project {
 }
 
 export const projects = {
-  // Professional client & company work
   work: [
+    {
+      title: "ESG Data Collection Platform",
+      period: "May 2024 – Feb 2026",
+      description:
+        "Large-scale sustainability data platform for enterprises, backed by the Government of Singapore & Monetary Authority of Singapore. Architected a configuration-driven role-based permission system that reduced permission-related development effort by 30%. Rebuilt the data collection UI with dynamic field generation, lazy-loaded routes, and optimized React re-renders, cutting time-to-ship for new form configurations from days to hours.",
+      stack: [
+        "Nextjs",
+        "TypeScript",
+        "React Query",
+        "RBAC",
+        "Formik",
+        "Zustand",
+        "React Flow",
+        "Material UI",
+      ],
+    },
     {
       title: "3D Immersive Chatbot",
       period: "Aug 2023 – Apr 2024",
@@ -37,21 +52,7 @@ export const projects = {
         "Azure TTS",
         "React",
         "TypeScript",
-      ],
-    },
-    {
-      title: "ESG Data Collection Platform",
-      period: "May 2024 – Feb 2026",
-      description:
-        "Large-scale sustainability data platform for enterprises, backed by the Government of Singapore & Monetary Authority of Singapore. Architected a configuration-driven role-based permission system that reduced permission-related development effort by 30%. Rebuilt the data collection UI with dynamic field generation, lazy-loaded routes, and optimized React re-renders, cutting time-to-ship for new form configurations from days to hours.",
-      stack: [
-        "React",
-        "TypeScript",
-        "React Query",
-        "React.memo",
-        "useMemo",
-        "Code Splitting",
-        "RBAC",
+        "Tailwind",
       ],
     },
     {
@@ -70,7 +71,6 @@ export const projects = {
     },
   ] as Project[],
 
-  // Personal side projects
   personal: [
     {
       title: "Gyro-based driving game",
