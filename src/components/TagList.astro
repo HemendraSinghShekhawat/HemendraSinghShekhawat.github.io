@@ -1,0 +1,28 @@
+---
+interface Props {
+  tags: string[];
+  activeTag?: string;
+}
+
+const { tags, activeTag } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <div class="post-tags">
+    {tags.map((tag) => (
+      <a
+        href={`/blog/tag/${tag}`}
+        class:list={['tag', { active: tag === activeTag }]}
+      >
+        {tag}
+      </a>
+    ))}
+  </div>
+)}
+
+<style>
+  .tag.active {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+</style>

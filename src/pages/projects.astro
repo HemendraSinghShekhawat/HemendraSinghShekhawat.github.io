@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectPanel from '../components/ProjectPanel.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout
+  title="projects"
+  description="A selection of work projects and personal builds."
+  activePage="projects"
+>
+  <div class="projects-page">
+    <h1 class="page-title-lg">Projects</h1>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="work">Work</button>
+      <button class="tab" data-tab="personal">Personal</button>
+    </div>
+
+    <ProjectPanel projects={projects.work} panel="work" />
+    <ProjectPanel projects={projects.personal} panel="personal" hidden />
+  </div>
+</BaseLayout>
+
+<script>
+  const tabsEl = document.querySelector<HTMLElement>('.tabs');
+  if (tabsEl) {
+    const panelMap = new Map(
+      Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'))
+        .map((p) => [p.dataset.panel, p])
+    );
+
+    let activeTab = tabsEl.querySelector<HTMLButtonElement>('.tab.active');
+    let activePanel = panelMap.get(activeTab?.dataset.tab ?? '');
+
+    tabsEl.addEventListener('click', (e) => {
+      const tab = (e.target as HTMLElement).closest<HTMLButtonElement>('.tab');
+      if (!tab || tab === activeTab) return;
+
+      activeTab?.classList.remove('active');
+      activePanel?.classList.add('hidden');
+
+      tab.classList.add('active');
+      activePanel = panelMap.get(tab.dataset.tab ?? '');
+      activePanel?.classList.remove('hidden');
+      activeTab = tab;
+    });
+  }
+</script>
+
+<style>
+  .projects-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .tab:hover {
+    color: var(--text);
+  }
+
+  .tab.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+  }
+</style>

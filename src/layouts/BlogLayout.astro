@@ -1,0 +1,100 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TagList from '../components/TagList.astro';
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDateLong } from '../utils/date';
+import { SITE_URL } from '../data/config';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  prev?: CollectionEntry<'blog'>;
+  next?: CollectionEntry<'blog'>;
+}
+
+const { post, prev, next } = Astro.props;
+const { title, description, date, tags } = post.data;
+
+const formattedDate = formatPostDateLong(date);
+
+// Rough read time estimate
+const wordCount = post.body.split(/\s+/).length;
+const readTime = Math.max(1, Math.ceil(wordCount / 200));
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  datePublished: date.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: 'Hemendra Singh Shekhawat',
+    url: SITE_URL,
+  },
+  keywords: tags.join(', '),
+};
+---
+
+<BaseLayout title={title} description={description} activePage="blog" articleJsonLd={articleJsonLd}>
+  <article>
+    <header class="blog-header">
+      <a href="/blog" class="blog-back">← All Posts</a>
+      <h1 class="blog-title">{title}</h1>
+      <div class="blog-meta">
+        <time datetime={date.toISOString()}>{formattedDate}</time>
+        <span>·</span>
+        <span>{readTime} min read</span>
+        {tags.length > 0 && (
+          <>
+            <span>·</span>
+            <TagList tags={tags} />
+          </>
+        )}
+      </div>
+    </header>
+
+    <div class="blog-content">
+      <slot />
+    </div>
+
+    <!-- Prev / Next navigation -->
+    {(prev || next) && (
+      <nav class="blog-nav" aria-label="Post navigation">
+        {prev && (
+          <a href={`/blog/${prev.slug}`} class="blog-nav-link prev">← Previous</a>
+        )}
+        {next && (
+          <a href={`/blog/${next.slug}`} class="blog-nav-link next">Next →</a>
+        )}
+      </nav>
+    )}
+  </article>
+
+  <!-- Copy-to-clipboard for code blocks -->
+  <script is:inline>
+    document.querySelectorAll('.blog-content pre').forEach(function (pre) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      wrapper.appendChild(btn);
+
+      btn.addEventListener('click', function () {
+        const code = pre.querySelector('code');
+        const text = code ? code.innerText : pre.innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

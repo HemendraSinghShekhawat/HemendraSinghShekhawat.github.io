@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostListItem from '../components/PostListItem.astro';
+import { getCollection } from 'astro:content';
+import { now } from '../data/now';
+import { HERO_LINKS } from '../data/config';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const recentPosts = allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout activePage="home">
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Hemendra Singh Shekhawat</h1>
+    <p class="title">Frontend Engineer</p>
+    <p class="bio">
+      3.5+ years building high-performance web applications with React, TypeScript,
+      and 3D web technologies. Architecting scalable UI systems, interactive data
+      visualizations, and conversational AI interfaces.
+      Open-source contributor to
+      <a href="https://github.com/immich-app/immich" target="_blank" rel="noopener">Immich ↗</a>
+      and
+      <a href="https://github.com/monkeytypegame/monkeytype" target="_blank" rel="noopener">Monkeytype ↗</a>.
+    </p>
+    <div class="hero-links">
+      {HERO_LINKS.map(link => (
+        <a
+          href={link.url}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          download={link.download}
+        >
+          <Fragment set:html={link.icon} />
+          {link.label}
+        </a>
+      ))}
+      <a href="/rss.xml">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+        </svg>
+        RSS
+      </a>
+    </div>
+  </section>
+
+  <!-- Now peek -->
+  <p class="now-peek">
+    <a href="/now">now →</a>
+    {now.workingOn.map((item, i) => (
+      <span>{item.title}{i < now.workingOn.length - 1 ? ', ' : ''}</span>
+    ))}
+  </p>
+
+  <!-- Skills -->
+  <section>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-list">
+      <div class="skill-row">
+        <span class="skill-key">Languages</span>
+        <span class="skill-val">JavaScript (ES6+), TypeScript, HTML5, CSS3, SASS/SCSS</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-key">Frontend</span>
+        <span class="skill-val">React, Redux, Next.js, Three.js, GSAP, Angular, React Query, React Flow, Tailwind CSS, Storybook</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-key">Tooling</span>
+        <span class="skill-val">Vite, Webpack, Git, Nginx, Docker, GitHub Actions, CI/CD</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-key">Testing</span>
+        <span class="skill-val">Jest, React Testing Library</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-key">Backend</span>
+        <span class="skill-val">Node.js, Express.js, RESTful APIs, WebSockets, PostgreSQL, Redis</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-key">Cloud</span>
+        <span class="skill-val">Azure DevOps, Azure CLU, Azure Viseme Service, Azure App Service, Azure Blob Storage</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="experience-item">
+      <div class="exp-header">
+        <span class="exp-role">Software Developer</span>
+        <span class="exp-date">Aug 2023 – Present</span>
+      </div>
+      <div class="exp-company">
+        Celebal Technologies · Jaipur, Rajasthan
+      </div>
+
+      <div class="exp-project">
+        <p class="exp-project-title">3D Web & Interactive Experiences</p>
+        <ul class="dash-list">
+          <li>
+            Engineered a 3D immersive chatbot using Three.js, GSAP, and Azure Viseme Service —
+            replaced a text-only interface with an animated 3D avatar featuring real-time lip-sync
+            and gestural responses, resulting in longer user sessions.
+          </li>
+          <li>
+            Designed a 3D game-like environment for remote site monitoring, replacing nested dropdown
+            navigation with a spatial mini-map and direct machine-layout visualization, making
+            operational data immediately accessible.
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-project">
+        <p class="exp-project-title">ESG Data Collection Platform — Backed by Government of Singapore & MAS</p>
+        <ul class="dash-list">
+          <li>
+            Architected a configuration-driven role-based permission system (Admin, Viewer, Contributor),
+            reducing permission-related development effort by 30% by enabling feature rollouts without
+            custom access control logic.
+          </li>
+          <li>
+            Rebuilt the data collection UI with dynamic field generation, lazy-loaded routes, code
+            splitting, and optimized React re-renders (React.memo, useMemo) in TypeScript — reduced
+            time-to-ship for new form configurations from days to hours.
+          </li>
+          <li>
+            Delivered 12+ production features including validation, OCR, third-party integration, and
+            data formatting logic through agile sprints, eliminating backend data integrity errors.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <div class="exp-header">
+        <span class="exp-role">Junior Associate</span>
+        <span class="exp-date">Sep 2022 – Jul 2023</span>
+      </div>
+      <div class="exp-company">
+        Celebal Technologies · Jaipur, Rajasthan
+      </div>
+
+      <div class="exp-project">
+        <p class="exp-project-title">Conversational AI & Chatbot Platform</p>
+        <ul class="dash-list">
+          <li>
+            Developed dynamic conversational flows with adaptive follow-up prompting and built a
+            responsive chatbot UI using DirectLine API and Adaptive Cards — replaced manual text
+            inputs with interactive card-based responses, increasing conversation completion rates.
+          </li>
+          <li>
+            Prototyped IVR capabilities using Bot Framework SDK with PBX system integration,
+            validating a reusable voice automation framework later adopted for production planning.
+          </li>
+          <li>
+            Trained and validated 500+ intent examples on Azure CLU, improving intent recognition
+            accuracy and enabling multi-turn contextual conversations.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Source -->
+  <section>
+    <h2 class="section-title">Open Source</h2>
+
+    <div class="oss-item">
+      <div class="oss-header">
+        <span class="oss-name">Monkeytype</span>
+        <span class="oss-meta">
+          TypeScript · <span class="oss-stars">★ 19k+</span>
+        </span>
+      </div>
+      <ul class="dash-list">
+        <li>
+          Fixed a duplicate-word bug in swipe-type input handling by tracing event propagation logic
+          — PR merged into main.
+          <a href="https://github.com/monkeytypegame/monkeytype/pull/6018" target="_blank" rel="noopener">PR #6018 ↗</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="oss-item">
+      <div class="oss-header">
+        <span class="oss-name">Immich</span>
+        <span class="oss-meta">
+          Open-Source Photo Manager · TypeScript · <span class="oss-stars">★ 90k+</span>
+        </span>
+      </div>
+      <ul class="dash-list">
+        <li>
+          Improved accessibility by implementing a CSS gradient overlay on high-brightness video
+          thumbnails, ensuring timestamp readability across varying content.
+          <a href="https://github.com/immich-app/immich/pull/25138" target="_blank" rel="noopener">PR #25138 ↗</a>
+        </li>
+        <li>
+          Resolved a layout overflow in the Duplicate Manager via text truncation and responsive
+          constraints.
+          <a href="https://github.com/immich-app/immich/pull/24547" target="_blank" rel="noopener">PR #24547 ↗</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Recent Posts -->
+  {recentPosts.length > 0 && (
+    <section>
+      <h2 class="section-title">Recent Posts</h2>
+      <ul class="post-list">
+        {recentPosts.map((post, i) => (
+          <PostListItem
+            post={post}
+            num={String(i + 1).padStart(4, '0')}
+          />
+        ))}
+      </ul>
+      <a href="/blog" class="all-posts-link">All Posts →</a>
+    </section>
+  )}
+
+</BaseLayout>
+
+<style>
+  .now-peek {
+    text-align: center;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .now-peek a {
+    color: var(--accent);
+  }
+
+  .now-peek a:hover {
+    text-decoration: none;
+  }
+</style>

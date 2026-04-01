@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { log } from '../data/log';
+
+import { formatDateRange } from '../utils/date';
+
+---
+
+<BaseLayout
+  title="log"
+  description="A running changelog of shipped work, experiments, and learning."
+  activePage="log"
+>
+  <div class="log-page">
+    <div class="page-header-block">
+      <h1 class="page-title-lg">Log</h1>
+      <p class="log-subtitle">A running changelog — shipped work, prototypes, and learning.</p>
+    </div>
+
+    {log.length > 0 ? (
+      <div class="log-list">
+        {log.map((entry) => (
+          <div class:list={['log-row', entry.ended && 'log-row--finished']}>
+            <div class="log-meta">
+              <span class="log-date">{formatDateRange(entry.date, entry.ended)}</span>
+              <span class:list={['log-type', `type-${entry.type}`]}>{entry.type}</span>
+            </div>
+            <div class="log-content">
+              <span class="log-entry-title">
+                {entry.title}
+              </span>
+              {entry.description && (
+                <p class="log-desc">{entry.description}</p>
+              )}
+              {(entry.url || entry.blogSlug) && (
+                <div class="log-links">
+                  {entry.url && (
+                    <a href={entry.url} target="_blank" rel="noopener" class="log-link">github →</a>
+                  )}
+                  {entry.blogSlug && (
+                    <a href={`/blog/${entry.blogSlug}`} class="log-link">post →</a>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="empty">Nothing logged yet.</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .log-page {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .log-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .log-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .log-row:last-child {
+    border-bottom: none;
+  }
+
+  .log-row--finished {
+    opacity: 0.45;
+  }
+
+  .log-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 1px;
+  }
+
+  .log-date {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .log-type {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .type-shipped  { color: var(--accent); opacity: 1; }
+  .type-started  { color: var(--text-muted); }
+  .type-reading  { color: var(--text-muted); }
+
+  .log-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .log-entry-title {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .log-desc {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .log-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+  }
+
+  .log-link {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .log-link:hover {
+    color: var(--accent);
+  }
+
+  .empty {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 600px) {
+    .log-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .log-meta {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+</style>

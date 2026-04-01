@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { now } from '../data/now';
+import { parseDate, formatDate, formatShortDate } from '../utils/date';
+
+const lastUpdated = formatDate(now.lastUpdated);
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const upcomingEvents = now.upcoming
+  .filter((e) => parseDate(e.date) >= today)
+  .sort((a, b) => parseDate(a.date).getTime() - parseDate(b.date).getTime());
+---
+
+<BaseLayout
+  title="now"
+  description="What I am working on right now and what's coming next."
+  activePage="now"
+>
+  <div class="now-page">
+    <div class="page-header-block">
+      <h1 class="page-title-lg">Now</h1>
+      <p class="now-updated">last updated: {lastUpdated}</p>
+    </div>
+
+    <section class="now-section">
+      <h2 class="section-title">Working On</h2>
+      <ul class="now-list">
+        {now.workingOn.map((item) => (
+          <li>
+            {item.url
+              ? <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
+              : item.title}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {now.reading.length > 0 && (
+      <section class="now-section">
+        <h2 class="section-title">Reading</h2>
+        <ul class="now-list">
+          {now.reading.map((book) => <li>{book}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {upcomingEvents.length > 0 && (
+      <section class="now-section">
+        <h2 class="section-title">Up Next</h2>
+        <div class="upcoming-list">
+          {upcomingEvents.map((e) => (
+            <div class="upcoming-row">
+              <span class:list={['upcoming-date', { tentative: e.tentative }]}>
+                {e.tentative ? '~' : ''}{formatShortDate(e.date)}
+              </span>
+              <span class="upcoming-title">
+                {e.url
+                  ? <a href={e.url} target="_blank" rel="noopener">{e.title}</a>
+                  : e.title}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {now.recentlyDone.length > 0 && (
+      <section class="now-section">
+        <h2 class="section-title">Recently Done</h2>
+        <div class="upcoming-list">
+          {now.recentlyDone.map((item) => (
+            <div class="upcoming-row">
+              <span class="upcoming-date">{formatDate(item.date)}</span>
+              <span class="upcoming-title">{item.title}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <p class="now-footer">
+      Inspired by <a href="https://nownownow.com/about" target="_blank" rel="noopener">/now pages ↗</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .now-page {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .now-updated {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .now-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .now-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .now-list li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .now-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+  }
+
+  .now-list a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .now-list a:hover {
+    color: var(--accent);
+  }
+
+  .upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .upcoming-row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .upcoming-date {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .upcoming-date.tentative {
+    opacity: 0.6;
+  }
+
+  .upcoming-title {
+    color: var(--text);
+  }
+
+  .upcoming-title a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .upcoming-title a:hover {
+    color: var(--accent);
+  }
+
+  .now-footer {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 600px) {
+    .upcoming-row {
+      grid-template-columns: 60px 1fr;
+      gap: 10px;
+    }
+  }
+</style>
